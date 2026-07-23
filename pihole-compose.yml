@@ -1,0 +1,24 @@
+services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:latest
+    cap_add:
+      - NET_ADMIN
+    ports:
+      # DNS para la LAN (tcp+udp). El host ya libero el :53 (systemd-resolved stub desactivado).
+      - "53:53/tcp"
+      - "53:53/udp"
+      # GUI admin de Pi-hole en :8080 para NO chocar con nginx del GUI de OMV (:80)
+      - "192.168.10.114:8080:80/tcp"
+    environment:
+      TZ: "America/Mexico_City"
+      WEBPASSWORD: "P1h0l3-OMV-2026!"
+      # Upstreams DNS (Pi-hole v6 / FTL usa PIHOLE_DNS_1 / _2)
+      PIHOLE_DNS_1: "1.1.1.1"
+      PIHOLE_DNS_2: "8.8.8.8"
+      # No exponer GUI al WAN: bind fijado a IP LAN arriba.
+      FTLCONF_dns_listeningMode: "all"
+    volumes:
+      - /opt/pihole/etc-pihole:/etc/pihole
+      - /opt/pihole/etc-dnsmasq.d:/etc/dnsmasq.d
+    restart: unless-stopped
