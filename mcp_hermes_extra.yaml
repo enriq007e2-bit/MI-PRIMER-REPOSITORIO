@@ -1,0 +1,13 @@
+# Config adicional para el gateway MCP (perfil hermes ampliado)
+# Da las rutas que exigen los servidores k8s/arxiv para pasar validación.
+config:
+  servers:
+    arxiv-mcp-server:
+      config:
+        storage_path: /home/ia-enrique/mcp_papers
+    kubectl-mcp-server:
+      config:
+        kubeconfig: /home/ia-enrique/.kube/config
+    kubernetes:
+      config:
+        config_path: /home/ia-enrique/.kube/config
